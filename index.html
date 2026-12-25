@@ -378,7 +378,17 @@ const bwSessionStorage = {
     }
 };
 
-const bwSupabase = window.supabase.createClient(
+function isSupabaseConfigured() {
+    return typeof window.BUILDWISE_SUPABASE_URL === 'string' &&
+        typeof window.BUILDWISE_SUPABASE_ANON_KEY === 'string' &&
+        window.BUILDWISE_SUPABASE_URL.startsWith('https://') &&
+        !window.BUILDWISE_SUPABASE_URL.includes('YOUR_PROJECT_REF') &&
+        !window.BUILDWISE_SUPABASE_ANON_KEY.includes('PASTE_');
+}
+
+const bwSupabase = (
+    window.supabase?.createClient && isSupabaseConfigured()
+) ? window.supabase.createClient(
     window.BUILDWISE_SUPABASE_URL,
     window.BUILDWISE_SUPABASE_ANON_KEY,
     {
@@ -389,7 +399,7 @@ const bwSupabase = window.supabase.createClient(
             storage: bwSessionStorage
         }
     }
-);
+) : null;
 
 window.bwSupabase = bwSupabase;
 
@@ -424,25 +434,80 @@ async function getBuildWiseProfile(session) {
         role: member.role
     };
 }
-
 window.addEventListener('load', async () => {
-    if (
-        window.BUILDWISE_SUPABASE_URL.includes('YOUR_PROJECT_REF') ||
-        window.BUILDWISE_SUPABASE_ANON_KEY.includes('PASTE_')
-    ) {
-        showAuthMessage('First add your Supabase Project URL and anon/publishable key in supabase-config.js.');
-    } else {
-        const { data: { session } } = await bwSupabase.auth.getSession();
+  const screen = document.getElementById('loadingScreen');
+  const bar = document.getElementById('loadingProgress');
 
-        if (session) {
-            try {
-                await finishSignIn(await getBuildWiseProfile(session));
-                return;
-            } catch (e) {
-                showAuthMessage(e.message);
-            }
-        }
+  function hideLoader() {
+    if (bar) bar.style.width = '100%';
+    if (screen) {
+      screen.style.opacity = '0';
+      setTimeout(() => {
+        screen.style.display = 'none';
+      }, 500);
     }
+  }
+
+  // Never leave the user trapped on the loading screen.
+  let startupFinished = false;
+
+  const safetyTimeout = setTimeout(() => {
+    if (!startupFinished) {
+      startupFinished = true;
+      hideLoader();
+
+      if (!bwSupabase) {
+        showAuthMessage(
+          'Supabase configuration is missing or could not load. Check supabase-config.js.'
+        );
+      } else {
+        showAuthMessage(
+          'Workspace verification timed out. Check your internet connection and try signing in.'
+        );
+      }
+    }
+  }, 8000);
+
+  try {
+    if (!bwSupabase) {
+      showAuthMessage(
+        'Supabase configuration is missing or could not load. Check supabase-config.js.'
+      );
+      return;
+    }
+
+    const result = await bwSupabase.auth.getSession();
+
+    if (startupFinished) return;
+
+    if (result.error) throw result.error;
+
+    const session = result.data?.session;
+
+    if (session) {
+      const profile = await getBuildWiseProfile(session);
+
+      if (startupFinished) return;
+
+      startupFinished = true;
+      clearTimeout(safetyTimeout);
+      await finishSignIn(profile);
+      return;
+    }
+  } catch (error) {
+    if (!startupFinished) {
+      showAuthMessage(
+        error.message || 'Could not verify your session. You can still try signing in.'
+      );
+    }
+  } finally {
+    if (!startupFinished) {
+      startupFinished = true;
+      clearTimeout(safetyTimeout);
+      hideLoader();
+    }
+  }
+});
 
     let progress = 0;
     const bar = document.getElementById('loadingProgress');
@@ -539,10 +604,11 @@ async function submitAuth() {
     const button = document.getElementById('authSubmit');
     const email = document.getElementById('email').value.trim().toLowerCase();
     const password = document.getElementById('password').value;
-
-    if (!email || !password) {
-        return showAuthMessage('Enter your email address and password.');
-    }
+if (!bwSupabase) {
+    return showAuthMessage(
+        'Supabase is not configured. Check supabase-config.js and try again.'
+    );
+}
 
     if (
         window.BUILDWISE_SUPABASE_URL.includes('YOUR_PROJECT_REF') ||
