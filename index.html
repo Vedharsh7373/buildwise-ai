@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>BuildWise AI | Company Registration</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23071b34'/%3E%3Cpath d='M18 75V43L50 20l32 23v32H62V53H38v22z' fill='%23f5b400'/%3E%3Cpath d='M44 75V57h12v18' fill='%23071b34'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.savedCompany{
+
+    margin-top:15px;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.08);
+
+}
+
+.savedCompany h4{
+
+    color:white;
+
+}
+
+.savedCompany p{
+
+    color:#cbd5e1;
+
+    margin:10px 0;
+
+}
+
+.btnRow{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.continueBtn{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.deleteBtn{
+
+    background:#dc2626;
+
+    color:white;
+
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    background:#0f172a;
+}
+.background{
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at top left,#1d4ed8 0%,transparent 35%),
+        radial-gradient(circle at bottom right,#f97316 0%,transparent 35%),
+        linear-gradient(135deg,#0f172a,#172554,#111827);
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:.35;
+    animation:float 10s ease-in-out infinite;
+}
+
+.circle1{
+    width:280px;
+    height:280px;
+    background:#3b82f6;
+    top:-80px;
+    left:-50px;
+}
+
+.circle2{
+    width:240px;
+    height:240px;
+    background:#f97316;
+    bottom:-80px;
+    right:-50px;
+    animation-delay:2s;
+}
+
+.circle3{
+    width:180px;
+    height:180px;
+    background:#22c55e;
+    left:45%;
+    top:25%;
+    animation-delay:5s;
+}
+
+.container{
+    position:relative;
+    z-index:5;
+    width:1200px;
+    max-width:95%;
+    margin:auto;
+    min-height:100vh;
+    padding:40px 0;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:60px;
+}
+
+.left{
+    width:45%;
+    color:white;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+
+    border-radius:25px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:42px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(20px);
+
+    margin-bottom:30px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.3);
+}
+
+.left h1{
+    font-size:54px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.left p{
+    font-size:18px;
+    color:#cbd5e1;
+    line-height:1.7;
+    margin-bottom:35px;
+}
+
+.left ul{
+    list-style:none;
+}
+
+.left li{
+    margin:18px 0;
+    font-size:18px;
+}
+
+.right{
+    width:430px;
+}
+
+.card{
+
+    background:rgba(255,255,255,.10);
+
+    backdrop-filter:blur(30px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:30px;
+
+    padding:40px;
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.35);
+
+    animation:fadeUp .9s;
+}
+
+.card h2{
+    color:white;
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#cbd5e1;
+    margin-bottom:30px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    color:white;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:15px;
+
+    transition:.3s;
+
+    border:1px solid transparent;
+
+}
+
+input::placeholder{
+    color:#94a3b8;
+}
+
+input:focus{
+
+    border-color:#3b82f6;
+
+    background:rgba(255,255,255,.13);
+
+    transform:scale(1.02);
+
+}
+
+button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+    margin-top:15px;
+
+}
+
+.register{
+
+    background:linear-gradient(90deg,#2563eb,#3b82f6);
+
+    color:white;
+
+}
+
+.register:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 35px rgba(37,99,235,.4);
+
+}
+
+.clear{
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+}
+
+.clear:hover{
+
+    background:#ef4444;
+
+}
+
+
+.authModes{display:flex;gap:10px;margin:4px 0 22px}
+.authModes .modeBtn{width:50%;margin:0;padding:11px;background:rgba(255,255,255,.08);color:#cbd5e1;font-size:14px}
+.authModes .modeBtn.active{background:#2563eb;color:#fff}
+#authSubmit:disabled{opacity:.65;cursor:wait;transform:none}
+
+@keyframes float{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-35px);
+
+}
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(60px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:none;
+
+}
+
+}
+
+/* Responsive polish */
+input { min-width: 0; }
+button:focus-visible, input:focus-visible { outline: 3px solid rgba(96,165,250,.55); outline-offset: 2px; }
+.card { width:100%; }
+.savedCompany { border:1px solid rgba(255,255,255,.12); }
+.btnRow button { margin-top:0; }
+@media(max-width:600px){
+    .container { max-width:100%; padding:28px 16px 40px; gap:28px; }
+    .left h1 { font-size:36px; }
+    .left p { font-size:15px; margin-bottom:12px; }
+    .logo { width:68px; height:68px; font-size:32px; margin:0 auto 18px; }
+    .right { max-width:520px; }
+    .card { padding:24px 20px; border-radius:22px; }
+    .card h2 { font-size:27px; }
+    .loadingBar { width:min(320px,80vw); }
+    .btnRow { flex-direction:column; }
+}
+@media(max-width:980px){
+
+.container{
+
+flex-direction:column;
+
+padding:40px 20px;
+
+}
+
+.left{
+
+width:100%;
+
+text-align:center;
+
+}
+
+.right{
+
+width:100%;
+
+max-width:450px;
+
+}
+
+.left ul{
+
+display:none;
+
+}
+
+.left h1{
+
+font-size:42px;
+
+}
+
+}
+/* ===========================
+   LOADING SCREEN
+=========================== */
+
+#loadingScreen{
+
+position:fixed;
+
+inset:0;
+
+background:#081320;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:999999;
+
+transition:.8s;
+
+}
+
+.loaderBox{
+
+text-align:center;
+
+color:white;
+
+}
+
+.loaderLogo{
+
+font-size:70px;
+
+margin-bottom:20px;
+
+animation:bounce 2s infinite;
+
+}
+
+.loadingBar{
+
+width:320px;
+
+height:12px;
+
+border-radius:20px;
+
+overflow:hidden;
+
+background:rgba(255,255,255,.12);
+
+margin-top:30px;
+
+}
+
+#loadingProgress{
+
+width:0%;
+
+height:100%;
+
+background:linear-gradient(90deg,#2563eb,#60a5fa);
+
+transition:.25s;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-18px);
+
+}
+
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+</head>
+
+<body>
+<!-- Loading Screen -->
+
+<div id="loadingScreen">
+
+    <div class="loaderBox">
+
+        <div class="loaderLogo">
+
+            🏗
+
+        </div>
+
+        <h1>
+
+            BuildWise AI
+
+        </h1>
+
+        <p>
+
+            Preparing your workspace...
+
+        </p>
+
+        <div class="loadingBar">
+
+            <div id="loadingProgress"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="background">
+
+<div class="circle circle1"></div>
+
+<div class="circle circle2"></div>
+
+<div class="circle circle3"></div>
+
+</div>
+
+<div class="container">
+
+<div class="left">
+
+<div class="logo">
+
+🏗
+
+</div>
+
+<h1>BuildWise AI</h1>
+
+<p>
+
+Construction operations, project visibility and client communication in one workspace
+
+</p>
+
+<ul>
+
+<li>✔ Multi-project workspace</li>
+
+<li>✔ Tasks, workers and materials</li>
+
+<li>✔ Material Management</li>
+
+<li>✔ Worker Management</li>
+
+<li>✔ Worker payment records</li>
+
+<li>✔ Client project updates portal</li>
+
+</ul>
+
+</div>
+
+<div class="right">
+
+<div class="card">
+
+<h2 id="authHeading">Sign in</h2>
+<p id="authSubtitle">Sign in to access your company's BuildWise workspace.</p>
+<div class="authModes">
+  <button type="button" id="loginModeBtn" class="modeBtn active" onclick="setMode('login')">Sign in</button>
+  <button type="button" id="registerModeBtn" class="modeBtn" onclick="setMode('register')">Create company</button>
+</div>
+<div id="registerFields" style="display:none">
+  <div class="input-group"><label for="company">Company Name</label><input id="company" type="text" maxlength="120" placeholder="ABC Constructions" autocomplete="organization"></div>
+  <div class="input-group"><label for="owner">Owner Name</label><input id="owner" type="text" maxlength="100" placeholder="Your name" autocomplete="name"></div>
+  <div class="input-group"><label for="phone">Phone Number</label><input id="phone" type="tel" maxlength="30" placeholder="+91 9876543210" autocomplete="tel"></div>
+</div>
+<div class="input-group">
+  <label for="email">Email Address</label>
+  <input id="email" type="email" maxlength="254" placeholder="owner@company.com" autocomplete="email">
+</div>
+<div class="input-group">
+  <label for="password">Password</label>
+  <input id="password" type="password" maxlength="128" placeholder="At least 10 characters" autocomplete="current-password">
+</div>
+<div id="rememberWrap" style="display:flex;align-items:center;gap:9px;margin:10px 0 16px;color:#dbeafe;font-size:13px">
+  <input id="rememberMe" type="checkbox" style="width:17px;height:17px;accent-color:#2563eb">
+  <label for="rememberMe">Keep me signed in on this device</label>
+</div>
+<p id="authMessage" role="alert" style="display:none;color:#fecaca;margin:8px 0 12px;font-size:13px"></p>
+<button type="button" class="register" id="authSubmit" onclick="submitAuth()">Sign in</button>
+<p style="font-size:11px;opacity:.75;margin-top:14px;line-height:1.5">Your account is stored on your BuildWise laptop server. Passwords are securely handled by Supabase Auth and are never stored in this browser. Supabase securely manages your sign-in session on this device.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+let authMode = 'login';
+const bwSessionStorage = {
+  getItem: key => localStorage.getItem(key) ?? sessionStorage.getItem(key),
+  setItem: (key, value) => {
+    const target = document.getElementById('rememberMe')?.checked ? localStorage : sessionStorage;
+    target.setItem(key, value); (target === localStorage ? sessionStorage : localStorage).removeItem(key);
+  },
+  removeItem: key => { localStorage.removeItem(key); sessionStorage.removeItem(key); }
+};
+const bwSupabase = window.supabase.createClient(window.BUILDWISE_SUPABASE_URL, window.BUILDWISE_SUPABASE_ANON_KEY, {
+  auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true, storage: bwSessionStorage }
+});
+window.bwSupabase = bwSupabase;
+
+async function getBuildWiseProfile(session) {
+  const { data: member, error: memberError } = await bwSupabase.from('company_members')
+    .select('company_id,role').eq('user_id', session.user.id).single();
+  if (memberError || !member) throw new Error('Your account has no BuildWise company membership. Ask the administrator to check the Supabase setup.');
+  const { data: company, error: companyError } = await bwSupabase.from('companies')
+    .select('id,name,owner_name,email,phone,created_at').eq('id', member.company_id).single();
+  if (companyError || !company) throw new Error('Could not load your company profile.');
+  return { companyID: company.id, company: company.name, owner: company.owner_name,
+    email: company.email, phone: company.phone, registeredOn: company.created_at, role: member.role };
+}
+
+window.addEventListener('load', async () => {
+  if (window.BUILDWISE_SUPABASE_URL.includes('YOUR_PROJECT_REF') || window.BUILDWISE_SUPABASE_ANON_KEY.includes('PASTE_')) {
+    showAuthMessage('First add your Supabase Project URL and anon/publishable key in supabase-config.js.');
+  } else {
+    const { data: { session } } = await bwSupabase.auth.getSession();
+    if (session) {
+      try { await finishSignIn(await getBuildWiseProfile(session)); return; }
+      catch (e) { showAuthMessage(e.message); }
+    }
+  }
+  let progress = 0;
+  const bar = document.getElementById('loadingProgress');
+  const loader = setInterval(() => {
+    progress = Math.min(100, progress + 4);
+    if (bar) bar.style.width = progress + '%';
+    if (progress >= 100) {
+      clearInterval(loader);
+      const screen = document.getElementById('loadingScreen');
+      if (screen) { screen.style.opacity = '0'; setTimeout(() => { screen.style.display = 'none'; }, 500); }
+    }
+  }, 15);
+});
+
+function setMode(mode) {
+  authMode = mode;
+  const registering = mode === 'register';
+  document.getElementById('registerFields').style.display = registering ? 'block' : 'none';
+  document.getElementById('authHeading').textContent = registering ? 'Create your company account' : 'Sign in';
+  document.getElementById('authSubtitle').textContent = registering ? 'Create a secure BuildWise workspace for your company.' : "Sign in to access your company's BuildWise workspace.";
+  document.getElementById('authSubmit').textContent = registering ? 'Create account & continue' : 'Sign in';
+  document.getElementById('password').autocomplete = registering ? 'new-password' : 'current-password';
+  document.getElementById('password').placeholder = registering ? 'At least 12 characters' : 'Your password';
+  document.getElementById('loginModeBtn').classList.toggle('active', !registering);
+  document.getElementById('registerModeBtn').classList.toggle('active', registering);
+  showAuthMessage('');
+}
+
+function showAuthMessage(message) {
+  const el = document.getElementById('authMessage');
+  el.textContent = message;
+  el.style.display = message ? 'block' : 'none';
+}
+
+async function finishSignIn(user) {
+  // One-time migration: old browser-local records are sent only after the server verifies this account.
+  const pending = localStorage.getItem('buildwise_pending_migration');
+  if (pending && user?.companyID) {
+    try {
+      const saved = JSON.parse(pending);
+      const migration = saved?.targetEmail === String(user.email || '').toLowerCase() ? saved.data : null;
+      if (!migration) {
+        // Never move a previous company's browser cache into a different account.
+      } else {
+      const { data: { session } } = await bwSupabase.auth.getSession();
+      const migrated = await fetch(`/api/data/${encodeURIComponent(user.companyID)}`, {
+        method: 'PUT', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', ...(session?.access_token ? { Authorization: 'Bearer ' + session.access_token } : {}) }, body: JSON.stringify(migration)
+      });
+      if (migrated.ok) localStorage.removeItem('buildwise_pending_migration');
+      else showAuthMessage('Signed in, but the old browser data could not be migrated. Your original browser data has been kept.');
+      }
+    } catch (_) {
+      showAuthMessage('Signed in, but the old browser data could not be migrated. Your original browser data has been kept.');
+    }
+  }
+  localStorage.setItem('currentCompany', JSON.stringify(user));
+  window.location.replace('index3.html');
+}
+
+async function submitAuth() {
+  const button = document.getElementById('authSubmit');
+  const email = document.getElementById('email').value.trim().toLowerCase();
+  const password = document.getElementById('password').value;
+  if (!email || !password) return showAuthMessage('Enter your email address and password.');
+  if (window.BUILDWISE_SUPABASE_URL.includes('YOUR_PROJECT_REF') || window.BUILDWISE_SUPABASE_ANON_KEY.includes('PASTE_'))
+    return showAuthMessage('Add your Supabase Project URL and anon/publishable key in supabase-config.js first.');
+  const registering = authMode === 'register';
+  const metadata = {};
+  if (registering) {
+    metadata.company = document.getElementById('company').value.trim();
+    metadata.owner = document.getElementById('owner').value.trim();
+    metadata.phone = document.getElementById('phone').value.trim();
+    if (!metadata.company || !metadata.owner || !metadata.phone) return showAuthMessage('Complete all company details.');
+    if (password.length < 12) return showAuthMessage('Choose a password with at least 12 characters.');
+    try {
+      const oldCompany = JSON.parse(localStorage.getItem('currentCompany') || 'null');
+      if (oldCompany?.companyID) {
+        const legacyData = {};
+        ['projects','workers','materials','tasks','wageRecords','problems'].forEach(key => {
+          legacyData[key] = JSON.parse(localStorage.getItem(oldCompany.companyID + '_' + key) || '[]');
+        });
+        localStorage.setItem('buildwise_pending_migration', JSON.stringify({ targetEmail: email, data: legacyData }));
+      }
+    } catch (_) {}
+  }
+  button.disabled = true; button.textContent = registering ? 'Creating account…' : 'Signing in…'; showAuthMessage('');
+  try {
+    const result = registering
+      ? await bwSupabase.auth.signUp({ email, password, options: { data: metadata } })
+      : await bwSupabase.auth.signInWithPassword({ email, password });
+    if (result.error) throw result.error;
+    if (!result.data.session) {
+      setMode('login'); document.getElementById('email').value = email;
+      showAuthMessage('Check your email to confirm your account, then sign in.');
+      return;
+    }
+    const profile = await getBuildWiseProfile(result.data.session);
+    await finishSignIn(profile);
+  } catch (error) {
+    showAuthMessage(error.message || 'Could not sign in. Check your details and Supabase settings.');
+  } finally {
+    button.disabled = false; button.textContent = registering ? 'Create account & continue' : 'Sign in';
+  }
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Enter') submitAuth();
+});
+</script>
+
+</body>
+
+</html>
