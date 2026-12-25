@@ -117,11 +117,17 @@ module.exports = async function handler(req, res) {
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   const url = new URL(req.url, `https://${req.headers.host || 'localhost'}`);
-  const p = url.pathname.split('/').filter(Boolean).map(part => { try { return decodeURIComponent(part); } catch { return ''; } });
+  // Vercel rewrites /api/* to this single function and preserves the original
+  // route in __path so the application router can dispatch it.
+  const rewrittenPath = url.searchParams.get('__path');
+  const routePath = rewrittenPath !== null
+    ? '/api/' + rewrittenPath.split('/').filter(Boolean).join('/')
+    : url.pathname;
+  const p = routePath.split('/').filter(Boolean).map(part => { try { return decodeURIComponent(part); } catch { return ''; } });
   const method = req.method || 'GET';
 
   try {
-    if (method === 'GET' && url.pathname === '/api/health') return json(res, 200, { ok:true, service:'BuildWise API' });
+    if (method === 'GET' && routePath === '/api/health') return json(res, 200, { ok:true, service:'BuildWise API' });
     if (['POST','PUT','PATCH','DELETE'].includes(method) && !checkSameOrigin(req)) return json(res, 403, { error: 'Cross-site request blocked. Refresh the page and try again.' });
 
     // All remaining endpoints require an authenticated server-verified user.
@@ -129,7 +135,7 @@ module.exports = async function handler(req, res) {
     if (!ctx) return json(res, 401, { error: 'Your session has expired. Please sign in again.' });
 
     // Client portal: return only projects explicitly assigned to this client account.
-    if (method === 'GET' && url.pathname === '/api/client/projects') {
+    if (method === 'GET' && routePath === '/api/client/projects') {
       if (ctx.role !== 'client') return json(res, 403, { error: 'This account is not a client portal account.' });
       const grants = await ctx.supabase.from('client_project_access').select('project_id').eq('company_id', ctx.company.id).eq('client_user_id', ctx.user.id);
       if (grants.error) return json(res, 500, { error: 'Could not load client project permissions.' });
@@ -231,7 +237,7 @@ module.exports = async function handler(req, res) {
     }
 
     // Owner email notifications are sent server-side; the browser cannot choose the recipient.
-    if (method === 'POST' && url.pathname === '/api/send-notification') {
+    if (method === 'POST' && routePath === '/api/send-notification') {
       if (!process.env.MAILERSEND_API_KEY || !process.env.MAILERSEND_FROM_EMAIL) return json(res, 503, { error: 'Email notifications are not configured yet.' });
       const input = await body(req);
       const eventTitle = cleanText(input.eventTitle, 120);
