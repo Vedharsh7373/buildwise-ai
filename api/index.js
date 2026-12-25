@@ -17,7 +17,7 @@ function config() {
   return { url: url.replace(/\/$/, ''), key };
 }
 function json(res, status, payload, extra = {}) {
-  res.statusCode = status;
+  res.statusCode = status; 
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('Pragma', 'no-cache');
