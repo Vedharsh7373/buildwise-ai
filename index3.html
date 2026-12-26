@@ -1102,10 +1102,16 @@ async function initialiseBuildWise(){
         if (companyError || !company) throw new Error("Could not load company profile.");
         profile = {companyID:company.id,company:company.name,owner:company.owner_name,email:company.email,phone:company.phone,registeredOn:company.created_at,role:member.role};
     }catch(e){
-        localStorage.removeItem("currentCompany");
-        window.location.replace("index.html");
-        return;
-    }
+    console.error("BUILDWISE LOGIN ERROR:", e);
+
+    alert(
+        "BuildWise dashboard error:\n\n" +
+        (e?.message || String(e)) +
+        "\n\nCheck the browser console for details."
+    );
+
+    return;
+}
     currentCompany=profile;
     COMPANY_ID=currentCompany.companyID;
     localStorage.setItem("currentCompany",JSON.stringify(currentCompany));
