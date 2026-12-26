@@ -73,13 +73,18 @@ async function authContext(req, res) {
     auth: 'user',
     issuer: `${url}/auth/v1`
   });
-  if (authError || !auth?.userClaims?.sub) return null;
-
+if (authError || !auth?.userClaims?.sub) {
+    console.error("AUTH VERIFICATION FAILED:", authError);
+    return null;
+}
   const scoped = auth.supabase;
   const user = { id: auth.userClaims.sub, email: auth.userClaims.email || null };
   const membership = await scoped.from('company_members')
     .select('company_id,role').eq('user_id', user.id).maybeSingle();
-  if (membership.error || !membership.data) return null;
+  if (membership.error || !membership.data) {
+    console.error("MEMBERSHIP LOOKUP FAILED:", membership.error);
+    return null;
+}
   const companyResult = await scoped.from('companies')
     .select('id,name,owner_name,email,phone,created_at')
     .eq('id', membership.data.company_id).single();
